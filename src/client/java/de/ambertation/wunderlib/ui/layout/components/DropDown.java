@@ -79,8 +79,13 @@ public class DropDown<T> extends Button {
     public DropDown<T> addOption(Component title, T value, @Nullable Consumer<T> callback) {
         final var component = new Text(Value.fit(), Value.fixed(20), title) {
             @Override
+            public boolean isMouseOver(double x, double y) {
+                return relativeBounds.contains(x, y);
+            }
+
+            @Override
             public boolean mouseClicked(MouseButtonEvent event, boolean isInside) {
-                if (this.relativeBounds.contains(event.x(), event.y())) {
+                if (isMouseOver(event.x(), event.y())) {
                     playDownSound(Minecraft.getInstance().getSoundManager());
                     select(value, true);
                     close();
